@@ -33,6 +33,13 @@ function validarDescuento(porcentaje) {
   }
 }
 
+function validarProducto({ id, nombre, precio, cantidad }) {
+  validarTextoObligatorio(id, ERROR_ID);
+  validarTextoObligatorio(nombre, ERROR_NOMBRE);
+  validarPrecio(precio);
+  validarCantidad(cantidad);
+}
+
 function calcularImporteLinea({ precio, cantidad }) {
   return precio * cantidad;
 }
@@ -42,10 +49,7 @@ export class Carrito {
   #descuento = 0;
 
   agregarProducto({ id, nombre, precio, cantidad }) {
-    validarTextoObligatorio(id, ERROR_ID);
-    validarTextoObligatorio(nombre, ERROR_NOMBRE);
-    validarPrecio(precio);
-    validarCantidad(cantidad);
+    validarProducto({ id, nombre, precio, cantidad });
 
     const existente = this.#buscarPorId(id);
     if (existente) {
