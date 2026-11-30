@@ -106,3 +106,91 @@ describe('Carrito - RF-04 actualizar y eliminar productos', () => {
     );
   });
 });
+
+describe('Carrito - RF-05 validaciones y casos negativos', () => {
+  const productoBase = { id: 'P1', nombre: 'Cuaderno', precio: 2.5, cantidad: 2 };
+
+  it('C12: rechaza un precio negativo', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.agregarProducto({ ...productoBase, precio: -5 })).toThrow(
+      'El precio debe ser un número mayor o igual a 0'
+    );
+  });
+
+  it('C16: rechaza un precio que no es número', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.agregarProducto({ ...productoBase, precio: 'abc' })).toThrow(
+      'El precio debe ser un número mayor o igual a 0'
+    );
+  });
+
+  it('C13: rechaza una cantidad negativa', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.agregarProducto({ ...productoBase, cantidad: -3 })).toThrow(
+      'La cantidad debe ser un entero positivo'
+    );
+  });
+
+  it('C17: rechaza una cantidad decimal', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.agregarProducto({ ...productoBase, cantidad: 1.5 })).toThrow(
+      'La cantidad debe ser un entero positivo'
+    );
+  });
+
+  it('C18: rechaza una cantidad en texto', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.agregarProducto({ ...productoBase, cantidad: '2' })).toThrow(
+      'La cantidad debe ser un entero positivo'
+    );
+  });
+
+  it('C19: rechaza un ID vacío', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.agregarProducto({ ...productoBase, id: '' })).toThrow(
+      'El ID del producto es obligatorio'
+    );
+  });
+
+  it('C20: rechaza un nombre vacío', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.agregarProducto({ ...productoBase, nombre: '' })).toThrow(
+      'El nombre del producto es obligatorio'
+    );
+  });
+
+  it('C15: acepta un producto con precio 0', () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto({ ...productoBase, precio: 0 });
+    expect(carrito.obtenerProductos()).toHaveLength(1);
+  });
+
+  it('C14: rechaza un descuento negativo', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.aplicarDescuento(-1)).toThrow(
+      'El descuento debe ser un número entre 0 y 100'
+    );
+  });
+
+  it('C21: rechaza un descuento que no es número', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.aplicarDescuento('abc')).toThrow(
+      'El descuento debe ser un número entre 0 y 100'
+    );
+  });
+
+  it('C22: rechaza actualizar la cantidad de un ID inexistente', () => {
+    const carrito = new Carrito();
+    expect(() => carrito.actualizarCantidad('P9', 3)).toThrow(
+      'El producto con ID P9 no existe en el carrito'
+    );
+  });
+
+  it('C23: rechaza actualizar la cantidad a 0', () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto(productoBase);
+    expect(() => carrito.actualizarCantidad('P1', 0)).toThrow(
+      'La cantidad debe ser un entero positivo'
+    );
+  });
+});

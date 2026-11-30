@@ -30,3 +30,16 @@
 | C13 | RF-05 | Inválido | Agregar con cantidad -3 | Error: La cantidad debe ser un entero positivo |
 | C14 | RF-05 | Inválido | Aplicar descuento -1 | Error: El descuento debe ser un número entre 0 y 100 |
 | C15 | RF-05 | Borde | Agregar un producto con precio 0 | Se acepta el producto |
+
+## Casos ampliados en la Fase C
+
+| ID | Req. | Tipo | Entrada | Resultado esperado |
+|---|---|---|---|---|
+| C16 | RF-05 | Inválido | Agregar con precio "abc" | Error: El precio debe ser un número mayor o igual a 0 |
+| C17 | RF-05 | Inválido | Agregar con cantidad 1.5 | Error: La cantidad debe ser un entero positivo |
+| C18 | RF-05 | Inválido | Agregar con cantidad "2" (texto) | Error: La cantidad debe ser un entero positivo |
+| C19 | RF-05 | Inválido | Agregar con ID vacío | Error: El ID del producto es obligatorio |
+| C20 | RF-05 | Inválido | Agregar con nombre vacío | Error: El nombre del producto es obligatorio |
+| C21 | RF-05 | Inválido | Aplicar descuento "abc" | Error: El descuento debe ser un número entre 0 y 100 |
+| C22 | RF-04 | Inválido | Actualizar la cantidad de un ID inexistente | Error: El producto con ID {id} no existe en el carrito |
+| C23 | RF-04 | Inválido | Actualizar la cantidad de P1 a 0 | Error: La cantidad debe ser un entero positivo |
