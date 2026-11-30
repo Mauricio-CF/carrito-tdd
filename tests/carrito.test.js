@@ -77,3 +77,32 @@ describe('Carrito - RF-03 descuento', () => {
     );
   });
 });
+describe('Carrito - RF-04 actualizar y eliminar productos', () => {
+  it('C09: actualiza la cantidad de un producto y recalcula el subtotal', () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto({ id: 'P1', nombre: 'Cuaderno', precio: 2.5, cantidad: 2 });
+
+    carrito.actualizarCantidad('P1', 5);
+
+    expect(carrito.obtenerProductos()[0].cantidad).toBe(5);
+    expect(carrito.calcularSubtotal()).toBe(12.5);
+  });
+
+  it('C10: eliminar el único producto deja el carrito vacío con total 0', () => {
+    const carrito = new Carrito();
+    carrito.agregarProducto({ id: 'P1', nombre: 'Cuaderno', precio: 2.5, cantidad: 2 });
+
+    carrito.eliminarProducto('P1');
+
+    expect(carrito.obtenerProductos()).toEqual([]);
+    expect(carrito.calcularTotal()).toBe(0);
+  });
+
+  it('C11: rechaza eliminar un ID que no existe', () => {
+    const carrito = new Carrito();
+
+    expect(() => carrito.eliminarProducto('P9')).toThrow(
+      'El producto con ID P9 no existe en el carrito'
+    );
+  });
+});
