@@ -2,6 +2,10 @@ const PORCENTAJE_MAXIMO = 100;
 const ERROR_CANTIDAD = 'La cantidad debe ser un entero positivo';
 const ERROR_DESCUENTO = 'El descuento debe ser un número entre 0 y 100';
 
+function mensajeProductoInexistente(id) {
+  return `El producto con ID ${id} no existe en el carrito`;
+}
+
 function validarCantidad(cantidad) {
   if (!Number.isInteger(cantidad) || cantidad <= 0) {
     throw new Error(ERROR_CANTIDAD);
@@ -34,9 +38,9 @@ export class Carrito {
   }
 
   eliminarProducto(id) {
-    const indice = this.#productos.findIndex((producto) => producto.id === id);
+    const indice = this.#buscarIndicePorId(id);
     if (indice === -1) {
-      throw new Error(`El producto con ID ${id} no existe en el carrito`);
+      throw new Error(mensajeProductoInexistente(id));
     }
     this.#productos.splice(indice, 1);
   }
@@ -70,5 +74,9 @@ export class Carrito {
 
   #buscarPorId(id) {
     return this.#productos.find((producto) => producto.id === id);
+  }
+
+  #buscarIndicePorId(id) {
+    return this.#productos.findIndex((producto) => producto.id === id);
   }
 }
