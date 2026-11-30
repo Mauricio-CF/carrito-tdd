@@ -35,7 +35,7 @@ carrito-tdd/
 ## Instalación desde cero
 
 ```bash
-git clone https://github.com/TU_USUARIO/carrito-tdd.git
+git clone https://github.com/Mauricio-CF/carrito-tdd.git
 cd carrito-tdd
 npm install
 ```
