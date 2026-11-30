@@ -28,6 +28,19 @@ export class Carrito {
     this.#productos.push({ id, nombre, precio, cantidad });
   }
 
+  actualizarCantidad(id, cantidad) {
+    const producto = this.#buscarPorId(id);
+    producto.cantidad = cantidad;
+  }
+
+  eliminarProducto(id) {
+    const indice = this.#productos.findIndex((producto) => producto.id === id);
+    if (indice === -1) {
+      throw new Error(`El producto con ID ${id} no existe en el carrito`);
+    }
+    this.#productos.splice(indice, 1);
+  }
+
   obtenerProductos() {
     return this.#productos.map((producto) => ({ ...producto }));
   }
