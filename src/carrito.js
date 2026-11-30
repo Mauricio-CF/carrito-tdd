@@ -1,4 +1,7 @@
 const PORCENTAJE_MAXIMO = 100;
+const ERROR_ID = 'El ID del producto es obligatorio';
+const ERROR_NOMBRE = 'El nombre del producto es obligatorio';
+const ERROR_PRECIO = 'El precio debe ser un número mayor o igual a 0';
 const ERROR_CANTIDAD = 'La cantidad debe ser un entero positivo';
 const ERROR_DESCUENTO = 'El descuento debe ser un número entre 0 y 100';
 
@@ -6,9 +9,27 @@ function mensajeProductoInexistente(id) {
   return `El producto con ID ${id} no existe en el carrito`;
 }
 
+function validarTextoObligatorio(valor, mensaje) {
+  if (typeof valor !== 'string' || valor.trim() === '') {
+    throw new Error(mensaje);
+  }
+}
+
+function validarPrecio(precio) {
+  if (!Number.isFinite(precio) || precio < 0) {
+    throw new Error(ERROR_PRECIO);
+  }
+}
+
 function validarCantidad(cantidad) {
   if (!Number.isInteger(cantidad) || cantidad <= 0) {
     throw new Error(ERROR_CANTIDAD);
+  }
+}
+
+function validarDescuento(porcentaje) {
+  if (!Number.isFinite(porcentaje) || porcentaje < 0 || porcentaje > PORCENTAJE_MAXIMO) {
+    throw new Error(ERROR_DESCUENTO);
   }
 }
 
@@ -21,6 +42,9 @@ export class Carrito {
   #descuento = 0;
 
   agregarProducto({ id, nombre, precio, cantidad }) {
+    validarTextoObligatorio(id, ERROR_ID);
+    validarTextoObligatorio(nombre, ERROR_NOMBRE);
+    validarPrecio(precio);
     validarCantidad(cantidad);
 
     const existente = this.#buscarPorId(id);
@@ -33,7 +57,12 @@ export class Carrito {
   }
 
   actualizarCantidad(id, cantidad) {
+    validarCantidad(cantidad);
+
     const producto = this.#buscarPorId(id);
+    if (!producto) {
+      throw new Error(mensajeProductoInexistente(id));
+    }
     producto.cantidad = cantidad;
   }
 
@@ -57,9 +86,7 @@ export class Carrito {
   }
 
   aplicarDescuento(porcentaje) {
-    if (porcentaje > PORCENTAJE_MAXIMO) {
-      throw new Error(ERROR_DESCUENTO);
-    }
+    validarDescuento(porcentaje);
     this.#descuento = porcentaje;
   }
 
